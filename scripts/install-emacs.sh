@@ -117,7 +117,7 @@ case $1 in
       arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls
     ;;
   "macos-update")
-    eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew ugprade
+    eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew upgrade
     ;;
    "macos-exec")
      shift
