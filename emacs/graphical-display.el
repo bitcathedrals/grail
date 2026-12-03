@@ -58,7 +58,8 @@
         '(mouse-color . "red")
         '(cursor-color . "yellow") ))
 
-(defconst personal-bg-color "DeepSkyBlue4")
+(defconst personal-bg-color "#005578")
+
 (defconst personal-fg-color "grey80")
 
 (defun display-faces-general ()
