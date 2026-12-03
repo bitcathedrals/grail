@@ -236,8 +236,9 @@ ubuntu         = src Ubuntu Linux install GIT
 
 macos-arm64    = on macos install homebrew into /opt/emacs
 macos-deps     = install homebrew dependencies into /opt/emacs
+macos-exec     = execute a command in the /opt/emacs homebrew environment
 macos-update   = update homebrew dependencies in /opt/emacs
-macos-git      = compile emacs from git source in ~/code/emacs
+macos-git      = compile emacs from git source against libraries and programs in ~/code/emacs
 macos-brew     = install macos from d12frosted emacs-plus
 macos-link     = link the app into a app bundle in /Applications
 HELP
