@@ -43,14 +43,6 @@
       (npaste-default-title)
       (concat (npaste-default-title) "-" paste-title)) ))
 
-;; (defun npaste-region ()
-;;   (interactive)
-;;   (bpa.st-post (buffer-substring-no-properties (point) (mark))))
-
-;; (defun npaste-buffer ()
-;;   (interactive)
-;;   (bpa.st-post (buffer-substring-no-properties (point-min) (point-max))))
-
 (defun paste-region ()
   (interactive)
   (webpaste-paste-region))
