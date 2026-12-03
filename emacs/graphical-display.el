@@ -63,7 +63,7 @@
 
 (defun display-faces-general ()
     (set-face-background 'font-lock-type-face personal-bg-color)
-    (set-face-foreground 'font-lock-type-face "green4")
+    (set-face-foreground 'font-lock-type-face "orange3")
 
     (set-face-background 'font-lock-function-name-face personal-bg-color)
     (set-face-foreground 'font-lock-function-name-face "gold3")
@@ -88,7 +88,7 @@
     (set-face-foreground 'font-lock-string-face "cyan3")
 
     (set-face-background 'font-lock-constant-face personal-bg-color)
-    (set-face-foreground 'font-lock-constant-face "SpringGreen3")
+    (set-face-foreground 'font-lock-constant-face "yellow3")
 
     (set-face-background 'font-lock-warning-face personal-bg-color)
     ;;(set-face-attribute  'font-lock-warning-face :underline "red")
