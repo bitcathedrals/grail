@@ -15,7 +15,7 @@ EMACS_BREW_VERSION="emacs-plus@31"
 case $1 in
   "ubuntu")
     # haven't figured out jit autoconf
-    export NATIVE="no"
+    export NATIVE="aot"
 
     TOOLS=$HOME/tools/local/
 
@@ -108,7 +108,7 @@ case $1 in
   ;;
   "macos-arm64")
     test -d /opt/emacs || sudo mkdir -p /opt/emacs
-    curl -L https://github.com/Homebrew/brew/tarball/master >/tmp/brew.xz
+    curl -L https://github.com/Homebrew/brew/tarball/main >/tmp/brew.xz
     sudo tar xJf /tmp/brew.xz --strip 1 -C /opt/emacs/
     sudo chown -R mattie /opt/emacs
     ;;
