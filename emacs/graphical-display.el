@@ -59,7 +59,7 @@
         '(cursor-color . "yellow") ))
 
 (defconst personal-bg-color "DeepSkyBlue4")
-(defconst personal-fg-color "grey70")
+(defconst personal-fg-color "grey80")
 
 (defun display-faces-general ()
     (set-face-background 'font-lock-type-face personal-bg-color)
