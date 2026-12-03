@@ -1,7 +1,7 @@
 ;; -*-no-byte-compile: t; -*-
 
 (defvar grail-font-size 18 "default font size")
-(defvar grail-transparency 100 "default transparency is opaque")
+(defvar grail-transparency 95 "default transparency is opaque")
 
 ;;
 ;; GUI detection
@@ -58,17 +58,18 @@
         '(mouse-color . "red")
         '(cursor-color . "yellow") ))
 
-(defconst personal-bg-color "black")
+(defconst personal-bg-color "DeepSkyBlue4")
+(defconst personal-fg-color "grey70")
 
 (defun display-faces-general ()
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "green4")
 
     (set-face-background 'font-lock-function-name-face personal-bg-color)
-    (set-face-foreground 'font-lock-function-name-face "aquamarine4")
+    (set-face-foreground 'font-lock-function-name-face "gold3")
 
     (set-face-background 'font-lock-variable-name-face personal-bg-color)
-    (set-face-foreground 'font-lock-variable-name-face "aquamarine3")
+    (set-face-foreground 'font-lock-variable-name-face "DarkOliveGreen3")
 
     ;; comments are set off-tempature to distingiush them better.
     ;; orange was chosen as a red that wasn't harsh.
@@ -77,26 +78,23 @@
 
     ;; grammar is the lightest shade of blue
     (set-face-background 'font-lock-keyword-face personal-bg-color)
-    (set-face-foreground 'font-lock-keyword-face "DeepSkyBlue4")
+    (set-face-foreground 'font-lock-keyword-face "DeepSkyBlue2")
 
     (set-face-background 'font-lock-builtin-face personal-bg-color)
-    (set-face-foreground 'font-lock-builtin-face "DeepSkyBlue4")
+    (set-face-foreground 'font-lock-builtin-face "goldenrod3")
 
     ;; this should be for any form of literal value in code medium contrast.
     (set-face-background 'font-lock-string-face personal-bg-color)
-    (set-face-foreground 'font-lock-string-face "grey50")
+    (set-face-foreground 'font-lock-string-face "cyan3")
 
     (set-face-background 'font-lock-constant-face personal-bg-color)
-    (set-face-foreground 'font-lock-constant-face "grey50")
-
-    (set-face-background 'font-lock-constant-face personal-bg-color)
-    (set-face-foreground 'font-lock-constant-face "grey50")
+    (set-face-foreground 'font-lock-constant-face "SpringGreen3")
 
     (set-face-background 'font-lock-warning-face personal-bg-color)
     ;;(set-face-attribute  'font-lock-warning-face :underline "red")
     (set-face-foreground 'font-lock-warning-face "grey70"))
 
-(defconst grail-micparen-background "grey10")
+(defconst grail-micparen-background "turquoise4")
 
 (defun display-mic-paren ()
     (grail-ignore
@@ -107,10 +105,10 @@
         (paren-activate)
 
         (set-face-background 'paren-face-match grail-micparen-background)
-        (set-face-foreground 'paren-face-match "orange3")
+        (set-face-foreground 'paren-face-match "SandyBrown")
 
         (set-face-background 'paren-face-mismatch grail-micparen-background)
-        (set-face-foreground 'paren-face-mismatch "red")
+        (set-face-foreground 'paren-face-mismatch "IndianRed")
 
         (set-face-background 'paren-face-no-match grail-micparen-background)
         (set-face-foreground 'paren-face-no-match "DarkCyan") ))
@@ -236,7 +234,7 @@
 
 (defun display-faces-for-flyspell ()
     (set-face-attribute  'flyspell-incorrect nil :underline t)
-    (set-face-foreground 'flyspell-incorrect "red"))
+    (set-face-foreground 'flyspell-incorrect "LimeGreen"))
 
 (defun display-faces-for-term ()
     (set-face-foreground 'term "DarkOrange2") )
@@ -320,7 +318,7 @@
                 (grail-set-font (grail-build-font frame)) ))
 
         (set-face-background 'default personal-bg-color)
-        (set-face-foreground 'default "grey55")
+        (set-face-foreground 'default personal-fg-color)
         (set-face-attribute 'default nil :extend t)
 
         (display-faces-general)
