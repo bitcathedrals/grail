@@ -165,12 +165,6 @@
   (cons '("\\.firewall\\'" . conf-mode) auto-mode-alist))
 
 ;;
-;; dpaste
-;;
-(require 'dpaste)
-(setq dpaste-poster "Anonymous")
-
-;;
 ;; force spaces over tabs
 ;;
 (setq-default indent-tabs-mode nil)
