@@ -58,8 +58,7 @@
         '(mouse-color . "red")
         '(cursor-color . "yellow") ))
 
-(defconst personal-bg-color "#005578")
-
+(defconst personal-bg-color "#004b6e")
 (defconst personal-fg-color "grey80")
 
 (defun display-faces-general ()
@@ -201,6 +200,33 @@
         (set-face-background 'ediff-fine-diff-Ancestor diff-merge-bg)
         (set-face-foreground 'ediff-fine-diff-Ancestor diff-merge-fg) ))
 
+(defun display-faces-for-magit ()
+    "display-faces-for-ediff
+
+   set the ediff graphical colors
+  "
+    (interactive)
+
+    (set-face-background 'magit-diff-removed-highlight "black")
+    (set-face-foreground 'magit-diff-removed-highlight "goldenrod1")
+
+    (set-face-background 'magit-diff-context-highlight "grey25")
+    (set-face-foreground 'magit-diff-context-highlight "grey75")
+
+    (set-face-background 'magit-diff-added-highlight "orange4")
+    (set-face-foreground 'magit-diff-added-highlight "grey75")
+
+    (set-face-background 'magit-diff-removed "wheat4")
+    (set-face-foreground 'magit-diff-removed "goldenrod1")
+
+    (set-face-background 'magit-diff-context "grey25")
+    (set-face-foreground 'magit-diff-context "grey80")
+
+    (set-face-background 'magit-diff-added "wheat4")
+    (set-face-foreground 'magit-diff-added "grey90")
+
+    )
+
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
     (set-face-foreground 'whitespace-tab "yellow")
@@ -263,6 +289,9 @@
 
     (require 'ediff)
     (display-faces-for-ediff)
+
+    (require 'magit)
+    (display-faces-for-magit)
 
     (require 'whitespace)
     (display-faces-for-whitespace-mode)
