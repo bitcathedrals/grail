@@ -178,7 +178,7 @@
 [submodule "emacs/dist/git/docker"]
 	path = emacs/dist/git/docker
 	url = https://github.com/Silex/docker.el.git
-	branch = master
+	branch = main
   ignore = dirty
 
 [submodule "emacs/dist/git/tablist"]
