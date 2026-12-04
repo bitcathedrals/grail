@@ -62,6 +62,9 @@
 (defconst personal-fg-color "grey80")
 
 (defun display-faces-general ()
+    (set-face-background 'erc-notice-face personal-bg-color)
+    (set-face-foreground 'erc-notice-face "grey70")
+
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "orange3")
 
