@@ -58,8 +58,8 @@
         '(mouse-color . "red")
         '(cursor-color . "yellow") ))
 
-(defconst personal-bg-color "#004b6e")
-(defconst personal-fg-color "grey80")
+(defconst personal-bg-color "#00375a")
+(defconst personal-fg-color "grey70")
 
 (defun display-faces-general ()
     (set-face-background 'erc-notice-face personal-bg-color)
@@ -72,23 +72,23 @@
     (set-face-foreground 'font-lock-function-name-face "gold3")
 
     (set-face-background 'font-lock-variable-name-face personal-bg-color)
-    (set-face-foreground 'font-lock-variable-name-face "DarkOliveGreen3")
+    (set-face-foreground 'font-lock-variable-name-face "DarkOliveGreen4")
 
     ;; comments are set off-tempature to distingiush them better.
     ;; orange was chosen as a red that wasn't harsh.
     (set-face-background 'font-lock-comment-face personal-bg-color)
-    (set-face-foreground 'font-lock-comment-face "orange3")
+    (set-face-foreground 'font-lock-comment-face "khaki4")
 
     ;; grammar is the lightest shade of blue
     (set-face-background 'font-lock-keyword-face personal-bg-color)
-    (set-face-foreground 'font-lock-keyword-face "DeepSkyBlue2")
+    (set-face-foreground 'font-lock-keyword-face "DeepSkyBlue3")
 
     (set-face-background 'font-lock-builtin-face personal-bg-color)
     (set-face-foreground 'font-lock-builtin-face "goldenrod3")
 
     ;; this should be for any form of literal value in code medium contrast.
     (set-face-background 'font-lock-string-face personal-bg-color)
-    (set-face-foreground 'font-lock-string-face "cyan3")
+    (set-face-foreground 'font-lock-string-face "tan3")
 
     (set-face-background 'font-lock-constant-face personal-bg-color)
     (set-face-foreground 'font-lock-constant-face "yellow3")
@@ -97,7 +97,7 @@
     ;;(set-face-attribute  'font-lock-warning-face :underline "red")
     (set-face-foreground 'font-lock-warning-face "grey70"))
 
-(defconst grail-micparen-background "turquoise4")
+(defconst grail-micparen-background "grey10")
 
 (defun display-mic-paren ()
     (grail-ignore
@@ -114,7 +114,7 @@
         (set-face-foreground 'paren-face-mismatch "IndianRed")
 
         (set-face-background 'paren-face-no-match grail-micparen-background)
-        (set-face-foreground 'paren-face-no-match "DarkCyan") ))
+        (set-face-foreground 'paren-face-no-match "IndianRed") ))
 
 (defun display-faces-for-cperl ()
     (setq cperl-invalid-face nil)
@@ -263,12 +263,10 @@
     (set-face-background 'paren-face-match "grey15"))
 
 (defun display-faces-for-flyspell ()
-    (set-face-attribute  'flyspell-incorrect nil :underline t)
-    (set-face-foreground 'flyspell-incorrect "LimeGreen"))
+    (set-face-attribute  'flyspell-incorrect nil :underline t))
 
 (defun display-faces-for-term ()
     (set-face-foreground 'term "DarkOrange2") )
-
 
 (defun display-faces-for-smerge ()
     "display-faces-for-smerge
