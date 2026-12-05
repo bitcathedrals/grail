@@ -150,6 +150,8 @@
 (require 'helm-ring)
 
 (global-set-key (kbd "C-x C-f") 'helm-find-files)
+(global-set-key (kbd "C-x C-m") 'helm-mark-ring)
+(global-set-key (kbd "C-x C-y") 'helm-show-kill-ring)
 
 (custom-key-group "complete" "c" t
   ("f" . helm-find-files)
@@ -169,8 +171,6 @@
 ;;
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 2)
-
-;; (mapcar 'buffer-name (buffer-list))
 
 (defun eat-insert-buffer (buffer-name)
   "insert-buffer-clean
