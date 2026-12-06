@@ -2,9 +2,8 @@
 
 GIT=$HOME/code/emacs
 
-NATIVE=yes
+NATIVE=aot
 SITTER=yes
-# ifavailable
 TLS=yes
 MODULES=yes
 MAIL=yes
@@ -14,8 +13,7 @@ EMACS_BREW_VERSION="emacs-plus@31"
 
 case $1 in
   "ubuntu")
-    # haven't figured out jit autoconf
-    export NATIVE="aot"
+    export NATIVE="no"
 
     TOOLS=$HOME/tools/local/
 
