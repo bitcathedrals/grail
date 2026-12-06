@@ -2,9 +2,8 @@
 
 GIT=$HOME/code/emacs
 
-NATIVE=yes
+NATIVE=aot
 SITTER=yes
-# ifavailable
 TLS=yes
 MODULES=yes
 MAIL=yes
@@ -14,8 +13,7 @@ EMACS_BREW_VERSION="emacs-plus@31"
 
 case $1 in
   "ubuntu")
-    # haven't figured out jit autoconf
-    NATIVE="no"
+    export NATIVE="no"
 
     TOOLS=$HOME/tools/local/
 
@@ -24,7 +22,7 @@ case $1 in
                         libncurses5-dev libncursesw5-dev xz-utils \
                         libffi-dev liblzma-dev libtree-sitter-dev \
                         libgnutls28-dev autoconf texinfo \
-                        libgtk-3-dev
+                        libgtk-3-dev libtiff-dev libjpeg-dev
 
     if [[ $NATIVE == "yes" ]]
     then
@@ -108,22 +106,24 @@ case $1 in
   ;;
   "macos-arm64")
     test -d /opt/emacs || sudo mkdir -p /opt/emacs
-    curl -L https://github.com/Homebrew/brew/tarball/master >/tmp/brew.xz
+    curl -L https://github.com/Homebrew/brew/tarball/main >/tmp/brew.xz
     sudo tar xJf /tmp/brew.xz --strip 1 -C /opt/emacs/
     sudo chown -R mattie /opt/emacs
     ;;
   "macos-deps")
     eval "$(/opt/emacs/bin/brew shellenv)" && \
-      arch -arm64 brew install autoconf automake texinfo nettle rust gnutls pkg-config libpng tree-sitter little-cms2 ctags libgccjit
+      arch -arm64 brew install autoconf automake texinfo nettle rust pkg-config libpng tree-sitter little-cms2 ctags libgccjit gnutls
     ;;
   "macos-update")
-    eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew ugprade
+    eval "$(/opt/emacs/bin/brew shellenv)" && arch -arm64 brew update && brew upgrade
     ;;
    "macos-exec")
      shift
      eval "$(/opt/emacs/bin/brew shellenv)" && eval "arch -arm64 brew $*"
      ;;
    "macos-git")
+    export NATIVE="no"
+
     TOOLS=$HOME/tools/local/
 
     test -d $GIT || git clone https://git.savannah.gnu.org/git/emacs.git $GIT
@@ -158,6 +158,8 @@ case $1 in
       echo >/dev/stderr "gcc is required to build emacs - please install gcc."
       exit 1
     fi
+
+    export CFLAGS="$CFLAGS -Dts_language_version=ts_language_abi_version"
 
     if (cd $GIT && eval "$(/opt/emacs/bin/brew shellenv)" && \
           arch -arm64 make extraclean && git clean -fdx && \
@@ -232,8 +234,9 @@ ubuntu         = src Ubuntu Linux install GIT
 
 macos-arm64    = on macos install homebrew into /opt/emacs
 macos-deps     = install homebrew dependencies into /opt/emacs
+macos-exec     = execute a command in the /opt/emacs homebrew environment
 macos-update   = update homebrew dependencies in /opt/emacs
-macos-git      = compile emacs from git source in ~/code/emacs
+macos-git      = compile emacs from git source against libraries and programs in ~/code/emacs
 macos-brew     = install macos from d12frosted emacs-plus
 macos-link     = link the app into a app bundle in /Applications
 HELP

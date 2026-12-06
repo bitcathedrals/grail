@@ -178,7 +178,7 @@
 [submodule "emacs/dist/git/docker"]
 	path = emacs/dist/git/docker
 	url = https://github.com/Silex/docker.el.git
-	branch = master
+	branch = main
   ignore = dirty
 
 [submodule "emacs/dist/git/tablist"]
@@ -351,15 +351,15 @@
 	ignore = dirty
 	branch = main
 
-[submodule "emacs/dist/transient"]
-	path = emacs/dist/transient
-	url = https://github.com/magit/transient
-        ignore = dirty
-        branch = main
-
 [submodule "emacs/dist/git/webpaste"]
 	path = emacs/dist/git/webpaste
 	url = https://github.com/etu/webpaste.el.git
         ignore = dirty
 	branch = main
 
+[submodule "emacs/dist/git/transient"]
+	path = emacs/dist/git/transient
+	url = https://github.com/magit/transient.git
+        ignore = dirty
+	branch = main
+	

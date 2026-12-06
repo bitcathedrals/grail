@@ -1,6 +1,5 @@
 ;; -*-no-byte-compile: t; -*-
 
-(require 'subr-x)
 (require 'server)
 
 ;; Grail loads an Emacs configuration in a robust, modular, and mode
@@ -464,11 +463,15 @@
       (cond
         ((string-equal "gnu/linux"      system-type)  "systems/linux")
         ((string-equal "darwin"         system-type)  "systems/macos")
-        ((string-equal "berkeley-unix"  system-type)  "systems/freebsd")
+        ((string-equal "berkeley-unix"  system-type)  "systems/BSD")
         ((string-equal "gnu/windows-nt" system-type)  "systems/windows")) )
 
-    (grail-try-user-elisp
-      (concat "hosts/" (system-name)))
+    (let*
+      ((full-hostname (system-name))
+       (host (car (split-string full-hostname "\\."))))
+
+      (grail-try-user-elisp
+        (concat "hosts/" host)))
 
     (grail-try-user-elisp
       (concat "users/" (user-login-name))) )
@@ -476,14 +479,12 @@
   (defconst grail-config-load-masked '("grail.el"
                                        "grail-load.el"
                                        "grail-profile.el"
-                                       "configure-display.el"
                                        "graphical-display.el"
-                                       "load-display.el"
+                                       "terminal-display.el"
                                        "elisp.el"))
 
   (grail-ignore
     "user-elisp loading"
-
 
     (mapc
       (lambda ( ordered-config )

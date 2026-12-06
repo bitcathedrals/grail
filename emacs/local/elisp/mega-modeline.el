@@ -15,7 +15,9 @@
     battery-buffer))
 
 (defun mega-modeline-battery-apm ()
-  (call-process "apm" nil (get-battery-buffer-for-output) nil "-l")
+  (let
+    ((default-directory "~"))
+    (call-process "apm" nil (get-battery-buffer-for-output) nil "-l"))
 
   (with-current-buffer (get-battery-buffer)
     (let
@@ -25,7 +27,9 @@
         (setq mega-modeline-battery-level (concat percentage "%"))) )) )
 
 (defun mega-modeline-battery-pmset ()
-  (call-process "pmset" nil (get-battery-buffer-for-output) nil "-g" "batt")
+  (let
+    ((default-directory "~"))
+    (call-process "pmset" nil (get-battery-buffer-for-output) nil "-g" "batt"))
 
   (with-current-buffer (get-battery-buffer)
     (let
@@ -35,7 +39,21 @@
         (setq mega-modeline-battery-level percentage)) )) )
 
 (defun mega-modeline-battery-acpi ()
-  (call-process "acpi" nil (get-battery-buffer-for-output) nil)
+  (let
+    ((default-directory "~"))
+    (call-process "acpi" nil (get-battery-buffer-for-output) nil))
+
+  (with-current-buffer (get-battery-buffer)
+    (let
+      ((percentage (extract-string-with-regex "[0-9]+%")))
+
+      (when percentage
+        (setq mega-modeline-battery-level percentage)) )) )
+
+(defun mega-modeline-battery-upower ()
+  (let
+    ((default-directory "~"))
+    (call-process "upower" nil (get-battery-buffer-for-output) nil "-b"))
 
   (with-current-buffer (get-battery-buffer)
     (let
@@ -57,9 +75,10 @@
       (when (executable-find (car prog))
         (setq mega-modeline-battery-command (cdr prog))) )
 
-    '(("apm" . mega-modeline-battery-apm)
-      ("pmset" . mega-modeline-battery-pmset)
-      ("acpi" . mega-modeline-battery-acpi)) ))
+      '(("apm" . mega-modeline-battery-apm)
+           ("pmset" . mega-modeline-battery-pmset)
+           ("acpi" . mega-modeline-battery-acpi)
+           ("upower" . mega-modeline-battery-upower) )) )
 
 (defun mega-modeline-update-battery-level ()
   (funcall mega-modeline-battery-command))
@@ -115,8 +134,7 @@
 
       (line-number-mode "%l")
       ">"
-      (column-number-mode "%c")
-
+         (:eval (number-to-string (current-column)))
       " "
 
       (:eval (mega-modeline-modified))
