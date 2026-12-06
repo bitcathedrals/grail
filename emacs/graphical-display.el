@@ -219,7 +219,7 @@
     (set-face-background 'magit-diff-added-highlight "orange4")
     (set-face-foreground 'magit-diff-added-highlight "grey75")
 
-    (set-face-background 'magit-diff-removed "wheat4")
+    (set-face-background 'magit-diff-removed "DarkOrange4")
     (set-face-foreground 'magit-diff-removed "goldenrod1")
 
     (set-face-background 'magit-diff-context "grey25")
