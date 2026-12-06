@@ -5,10 +5,15 @@ GIT="emacs/dist/git"
 for package in $(ls $GIT)
 do
   (cd "$GIT/$package";
-   branch=`git branch | grep -v -i -E '\*|detached'`;
-   echo "$package is $branch"
+      if git branch | grep -i -E '^\*.*HEAD' >/dev/null
+      then
+          branch=`git branch | grep -v -i -E '\*|detached'`;
+          echo "${package}: switching to $branch"
 
-   git switch $branch;
-   git pull --ff-only;
+          git switch $branch;
+          git pull --ff-only;
+      else
+          echo "${package}: skipping."
+      fi
   )
 done
