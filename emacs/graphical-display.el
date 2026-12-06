@@ -1,7 +1,7 @@
 ;; -*-no-byte-compile: t; -*-
 
 (defvar grail-font-size 18 "default font size")
-(defvar grail-transparency 95 "default transparency is opaque")
+(defvar grail-transparency 100 "default transparency is opaque")
 
 ;;
 ;; GUI detection
