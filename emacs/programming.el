@@ -204,7 +204,6 @@
 
   'python/mode-setup)
 
-
 ;;
 ;; java
 ;;
