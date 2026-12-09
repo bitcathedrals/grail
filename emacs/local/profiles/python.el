@@ -214,7 +214,7 @@
   (font-lock-mode 1))
 
 (add-hook
-  (if (treesit-language-available-p 'python)
+  (if (use-tree-sitter 'python)
     'python-ts-mode-hook
     'python-mode-hook)
 
