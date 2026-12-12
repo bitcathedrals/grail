@@ -378,12 +378,12 @@
 
 (defun show-fonts ()
     (interactive)
-    (message (concat "available fonts: " (string-join (font-family-list (selected-frame))))))
+    (message (concat "available fonts: " (string-join (font-family-list (selected-frame)) "\n"))))
 
 (defun set-completed-font (font)
     (interactive (list (completing-read "Font: " (font-family-list (selected-frame)))))
     (let
-        ((size (read-number "Size: " 26)))
+        ((size (read-number "Size: " 20)))
 
         (grail-set-font (concat font "-" (number-to-string size)))  ))
 
