@@ -151,6 +151,8 @@
 
 (helm-mode)
 
+(setq helm-split-window-default-side 'below)
+
 (global-set-key (kbd "C-x C-f") 'helm-find-files)
 (global-set-key (kbd "C-x C-m") 'helm-mark-ring)
 (global-set-key (kbd "C-x C-y") 'helm-show-kill-ring)
