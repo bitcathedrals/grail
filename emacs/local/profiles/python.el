@@ -4,6 +4,9 @@
 (require 'subr-x)
 (require 'vc)
 
+(require 'pyvenv)
+(require 'eglot)
+
 (require 'puni)
 
 (require 'borg-repl)
