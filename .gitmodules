@@ -362,7 +362,9 @@
 	url = https://github.com/magit/transient.git
         ignore = dirty
 	branch = main
-	
-[submodule "emacs/dist/git/site-lisp/pyvenv"]
-	path = emacs/dist/git/site-lisp/pyvenv
-	url = https://github.com/jorgenschaefer/pyvenv.git
+
+[submodule "emacs/dist/git/pyvenv"]
+  path = emacs/dist/git/pyvenv
+  url = https://github.com/jorgenschaefer/pyvenv.git
+  ignore = diry
+  branch = master
