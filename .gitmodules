@@ -366,5 +366,5 @@
 [submodule "emacs/dist/git/pyvenv"]
   path = emacs/dist/git/pyvenv
   url = https://github.com/jorgenschaefer/pyvenv.git
-  ignore = diry
+  ignore = dirty
   branch = master
