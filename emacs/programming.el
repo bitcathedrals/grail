@@ -234,11 +234,8 @@
                         auto-mode-alist))
 
 (defun html-mode/configuration ()
-;;  (company-mode)
-;;  (setq company-backends (cons 'company-capf company-backends))
-
   (programming-mode-generic 'html nil html-mode-config/name)
 
-  (dwim-tab-make-expander 'dwim-tab/after-word 'company-complete))
+  (dwim-tab-make-expander 'dwim-tab/after-word 'complete-at-point))
 
 (add-hook 'html-mode-hook 'html-mode/configuration)
