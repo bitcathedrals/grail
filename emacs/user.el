@@ -39,9 +39,9 @@
 ;; unix eol, utf-8 coding, and tab character insertion
 ;;
 (setq
-  buffer-file-coding-system 'utf-8-unix
-  set-language-environment "UTF-8"
-  set-locale-environment "en_US.UTF-8")
+    buffer-file-coding-system 'utf-8-unix
+    set-language-environment "UTF-8"
+    set-locale-environment "en_US.UTF-8")
 
 (setq file-coding-system-alist '( (".*" . utf-8-unix) ))
 
@@ -60,24 +60,24 @@
 ;;----------------------------------------------------------------------
 
 (setq
-  make-backup-files nil
+    make-backup-files nil
 
-  ;; protect against IO errors by writing to a temp file and then renaming
-  ;; so the original is not trashed by partial writes.
-  file-precious-flag t
+    ;; protect against IO errors by writing to a temp file and then renaming
+    ;; so the original is not trashed by partial writes.
+    file-precious-flag t
 
-  ;; keep woman from making a frame.
-  woman-use-own-frame nil
+    ;; keep woman from making a frame.
+    woman-use-own-frame nil
 
-  ;; some programs fail without a newline terminator
-  require-final-newline t
+    ;; some programs fail without a newline terminator
+    require-final-newline t
 
-  ;; when traversing sexp's ignore comments
-  parse-sexp-ignore-comments t
+    ;; when traversing sexp's ignore comments
+    parse-sexp-ignore-comments t
 
-  ;; files can have elisp statements that are executed when the
-  ;; file is loaded. My paranoia says hell no.
-  enable-local-eval nil)
+    ;; files can have elisp statements that are executed when the
+    ;; file is loaded. My paranoia says hell no.
+    enable-local-eval nil)
 
 ;;
 ;; associate major modes with file extensions.
@@ -93,45 +93,45 @@
 (require 'sensitive)
 
 (setq
-  erc-default-server "irc.libera.chat"
-  erc-default-port "6667"
-  erc-prompt-for-nickserv-password nil
-  erc-network-hide-list '(("Libera.Chat" "JOIN" "PART" "QUIT")) )
+    erc-default-server "irc.libera.chat"
+    erc-default-port "6667"
+    erc-prompt-for-nickserv-password nil
+    erc-network-hide-list '(("Libera.Chat" "JOIN" "PART" "QUIT")) )
 
 (add-to-list 'erc-modules 'sasl)
 
 (defun erc-mode-customization ()
-  (buffer-ring/add "erc")
-  (buffer-ring/local-keybindings)
+    (buffer-ring/add "erc")
+    (buffer-ring/local-keybindings)
 
-  (keymap-local-set "<up>" 'erc-previous-command))
+    (keymap-local-set "<up>" 'erc-previous-command))
 
 (add-hook 'erc-mode-hook 'erc-mode-customization t)
 
 (defun erc-sasl-connect ()
-  "ERC-SASL-CONNECT
+    "ERC-SASL-CONNECT
    make a SASL erc-tls connection
   "
-  (interactive)
+    (interactive)
 
-  (with-temp-buffer
-    (let*
-      ((serv-info (auth-source-search
-                    :host "sasl.libera.chat"
-                    :require '(:user :secret)))
-       (auth-info (auth-source-search
-                    :host "irc.libera.chat"
-                    :require '(:user :secret)))
-       (server-id (plist-get (car serv-info) :user))
+    (with-temp-buffer
+        (let*
+            ((serv-info (auth-source-search
+                            :host "sasl.libera.chat"
+                            :require '(:user :secret)))
+                (auth-info (auth-source-search
+                               :host "irc.libera.chat"
+                               :require '(:user :secret)))
+                (server-id (plist-get (car serv-info) :user))
 
-       (erc-id    (plist-get (car auth-info) :user))
-       (erc-pass  (funcall (plist-get (car auth-info) :secret))) )
+                (erc-id    (plist-get (car auth-info) :user))
+                (erc-pass  (funcall (plist-get (car auth-info) :secret))) )
 
-    (erc-tls :server   erc-default-server
-             :user     server-id
-             :nick     erc-id
-             :password erc-pass
-             :full-name "John Galt") )) )
+            (erc-tls :server   erc-default-server
+                :user     server-id
+                :nick     erc-id
+                :password erc-pass
+                :full-name "John Galt") )) )
 
 (require 'erc-services)
 (erc-services-mode 1)
@@ -158,17 +158,17 @@
 (global-set-key (kbd "C-x C-y") 'helm-show-kill-ring)
 
 (custom-key-group "complete" "c" t
-  ("f" . helm-find-files)
-  ("b" . helm-buffers-list)
-  ("g" . helm-grep-do-git-grep)
-  ("o" . helm-occur)
-  ("r" . helm-register)
-  ("s" . helm-regexp)
-  ("m" . helm-man-woman)
-  ("k" . helm-show-kill-ring))
+    ("f" . helm-find-files)
+    ("b" . helm-buffers-list)
+    ("g" . helm-grep-do-git-grep)
+    ("o" . helm-occur)
+    ("r" . helm-register)
+    ("s" . helm-regexp)
+    ("m" . helm-man-woman)
+    ("k" . helm-show-kill-ring))
 
 (setq auto-mode-alist
-  (cons '("\\.firewall\\'" . conf-mode) auto-mode-alist))
+    (cons '("\\.firewall\\'" . conf-mode) auto-mode-alist))
 
 ;;
 ;; force spaces over tabs
@@ -177,21 +177,21 @@
 (setq-default tab-width 2)
 
 (defun eat-insert-buffer (buffer-name)
-  "insert-buffer-clean
+    "insert-buffer-clean
 
    insert the buffer clean of text properties
   "
-  (interactive (list
-                 (completing-read
-                   "insert buffer: "
-                   (mapcar 'buffer-name (buffer-list)) )))
+    (interactive (list
+                     (completing-read
+                         "insert buffer: "
+                         (mapcar 'buffer-name (buffer-list)) )))
 
-  (let
-    ((extracted ""))
+    (let
+        ((extracted ""))
 
-    (with-current-buffer (get-buffer buffer-name)
-      (setq extracted (buffer-substring-no-properties (point-min) (point-max))) )
+        (with-current-buffer (get-buffer buffer-name)
+            (setq extracted (buffer-substring-no-properties (point-min) (point-max))) )
 
-    (eat-term-send-string eat-terminal extracted) ))
+        (eat-term-send-string eat-terminal extracted) ))
 
 
