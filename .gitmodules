@@ -363,3 +363,6 @@
         ignore = dirty
 	branch = main
 	
+[submodule "emacs/dist/git/site-lisp/pyvenv"]
+	path = emacs/dist/git/site-lisp/pyvenv
+	url = https://github.com/jorgenschaefer/pyvenv.git
