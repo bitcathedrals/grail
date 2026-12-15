@@ -151,7 +151,9 @@
 
 (helm-mode)
 
-(setq helm-split-window-default-side 'below)
+(setq helm-split-window-default-side 'below     ; 'right for side by side
+      helm-split-window-inside-p t              ; split the current window, don't reuse another
+      helm-show-action-window-other-window nil) ; keep the action menu from splitting sideways
 
 (global-set-key (kbd "C-x C-f") 'helm-find-files)
 (global-set-key (kbd "C-x C-m") 'helm-mark-ring)
