@@ -67,7 +67,7 @@
     (set-face-foreground 'erc-notice-face "grey70")
 
     (set-face-background 'erc-input-face personal-bg-color)
-    (set-face-foreground 'erc-input-face "khaki4")
+    (set-face-foreground 'erc-input-face "khaki3")
 
     (set-face-background 'erc-my-nick-face personal-bg-color)
     (set-face-foreground 'erc-my-nick-face "gold3")
