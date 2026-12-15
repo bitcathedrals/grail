@@ -1,3 +1,4 @@
+
 ;; -*-no-byte-compile: t; -*-
 
 (defvar grail-font-size 18 "default font size")
@@ -64,6 +65,12 @@
 (defun display-faces-general ()
     (set-face-background 'erc-notice-face personal-bg-color)
     (set-face-foreground 'erc-notice-face "grey70")
+
+    (set-face-background 'erc-input-face personal-bg-color)
+    (set-face-foreground 'erc-input-face "khaki4")
+
+    (set-face-background 'erc-my-nick-face personal-bg-color)
+    (set-face-foreground 'erc-my-nick-face "gold3")
 
     (set-face-background 'font-lock-type-face personal-bg-color)
     (set-face-foreground 'font-lock-type-face "orange3")
@@ -226,9 +233,7 @@
     (set-face-foreground 'magit-diff-context "grey80")
 
     (set-face-background 'magit-diff-added "wheat4")
-    (set-face-foreground 'magit-diff-added "grey90")
-
-    )
+    (set-face-foreground 'magit-diff-added "grey90"))
 
 (defun display-faces-for-whitespace-mode ()
     (set-face-background 'whitespace-tab "red")
