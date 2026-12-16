@@ -192,6 +192,7 @@ body.done .face { fill: color-mix(in srgb, var(--alarm-bg) 55%, #fff); }
 
   function start(c) {
     if (isDone() || maxMs <= 0) return;
+    clocks.forEach(function (o) { if (o !== c && o.running) { o.elapsed += performance.now() - o.last; stop(o); } });
     c.running = true; c.last = performance.now();
     c.btn.setAttribute("aria-pressed", "true"); c.btn.textContent = "Stop " + c.name;
   }
