@@ -13,7 +13,8 @@
 
 (make-variable-buffer-local 'dwim-complete-buffer-mode)
 
-(setq-default helm-execute-action-at-once-if-one t)
+;; if this is uncommented helm-bibtex will crash
+;; (setq-default helm-execute-action-at-once-if-one t)
 
 (defvar dwim-complete-fuzzy-match t)
 

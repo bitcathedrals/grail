@@ -10,8 +10,6 @@
 ;; general grail profiles
 ;;----------------------------------------------------------------------
 
-;; registers
-
 (use-grail-profiles 0 "dwim-complete" "net-paste" "search")
 
 (use-grail-profiles 10 "activate-buffer-status")
@@ -195,5 +193,3 @@
             (setq extracted (buffer-substring-no-properties (point-min) (point-max))) )
 
         (eat-term-send-string eat-terminal extracted) ))
-
-
