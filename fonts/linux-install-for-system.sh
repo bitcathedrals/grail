@@ -1,5 +1,8 @@
 #! /usr/bin/env bash
-doas cp **/*.ttf /usr/share/fonts/truetype/
+
+SYS_DIR=/usr/share/fonts/truetype/
+
+doas find . -type f -name '*.ttf' -exec cp {} $SYS_DIR \;
 
 doas fc-cache -f -v
 
