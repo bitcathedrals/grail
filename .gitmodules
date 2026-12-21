@@ -363,3 +363,9 @@
   url = https://github.com/jorgenschaefer/pyvenv.git
   ignore = dirty
   branch = master
+
+[submodule "emacs/dist/git/eat"]
+	path = emacs/dist/git/eat
+	url = https://github.com/kephale/emacs-eat.git
+	branch = master
+  ignore=dirty
