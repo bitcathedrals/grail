@@ -60,7 +60,7 @@
         '(cursor-color . "yellow") ))
 
 (defconst personal-bg-color "#00375a")
-(defconst personal-fg-color "grey70")
+(defconst personal-fg-color "grey60")
 
 (defun display-faces-general ()
     (set-face-background 'erc-notice-face personal-bg-color)
