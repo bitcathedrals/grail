@@ -392,5 +392,31 @@
 
         (grail-set-font (concat font "-" (number-to-string size)))  ))
 
+(defconst font-sample-text "abcdefghijklmnopqrustuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()")
+(defconst font-sample-size 20)
+(defconst font-sample-height (* 10 font-sample-size))
+(defconst font-sample-buffer "Font Samples")
+
+(defun grail-show-fonts ()
+    (interactive)
+    (let ((sample-buffer  (get-buffer-create font-sample-buffer)))
+
+        (with-current-buffer sample-buffer
+            (erase-buffer))
+
+        (pop-to-buffer sample-buffer)
+
+        (defun write-sample (font-name)
+            (with-current-buffer sample-buffer
+                (let ((start (point)))
+                    (insert (concat font-name " -> " font-sample-text "\n"))
+
+                    (put-text-property start (point) 'face `(:family ,font-name :height ,font-sample-height)))))
+
+             (dolist (font grail-font-family)
+                 (when (member font (font-family-list (selected-frame)))
+                     (message (concat "would write" font))
+                     (write-sample font)))))
+
 (provide 'graphical-display)
 
