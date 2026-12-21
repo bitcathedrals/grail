@@ -1,7 +1,6 @@
-
 ;; -*-no-byte-compile: t; -*-
 
-(defvar grail-font-size 18 "default font size")
+(defvar grail-font-size 20 "default font size")
 (defvar grail-transparency 100 "default transparency is opaque")
 
 ;;
@@ -382,7 +381,7 @@
     (add-to-list 'default-frame-alist `(alpha . (,percent . ,percent))))
 
 (defun show-fonts ()
-    (interactive)
+v    (interactive)
     (message (concat "available fonts: " (string-join (font-family-list (selected-frame)) "\n"))))
 
 (defun set-completed-font (font)
