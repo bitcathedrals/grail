@@ -12,5 +12,5 @@
   epg-pinentry-mode 'loopback)
 
 (setq
-  grail-font-family '("CamingoCode" "Cousine" "Hack" "Spleen" "DejaVu Sans Mono" "Courier New")
-  grail-font-size 14)
+  grail-font-family '("Lyth Mono" "CamingoCode" "Victor Mono" "Hack" "Cousine" "DejaVu Sans Mono" "Spleen" "Courier New")
+  grail-font-size 20)
