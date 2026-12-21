@@ -5,5 +5,5 @@
 (exec-path-from-shell-initialize)
 
 (setq
-  grail-font-family '("Lyth Mono" "CamingoCode" "Victor Mono" "Hack" "Cousine" "DejaVu Sans Mono" "Spleen" "Courier New")
-  grail-font-size 20)
+    grail-font-family '("Share Tech Mono" "Lyth Mono" "CamingoCode" "Old Timey Code" "Victor Mono" "Hack" "Cousine" "Oxygen Mono" "DejaVu Sans Mono" "Spleen" "Courier New")
+  grail-font-size 22)
