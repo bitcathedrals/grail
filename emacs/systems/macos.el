@@ -105,7 +105,7 @@
 ;; the grail system. Im on big displays so crank up the font size.
 
 (setq
-  grail-font-family '("Lyth Mono" "CamingoCode" "Victor Mono" "Hack" "Cousine" "DejaVu Sans Mono" "Spleen" "Courier New")
+  grail-font-family '("Lyth Mono" "CamingoCode" "Old Timey Code" "Victor Mono" "Hack" "Cousine" "Oxygen Mono" "Share Tech Mono" "DejaVu Sans Mono" "Spleen" "Courier New")
   grail-font-size 20)
 
 
